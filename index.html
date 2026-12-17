@@ -731,7 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById('leadForm');
   const status = document.getElementById('formStatus');
 
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxv7QwAkD_WE1p2JBO1vLojxWIohspCgGLt_ofbukrZk5xJx6e39Ea-5eGkIUY_kr8A/exec';
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTLwKRPLnJp6hoMGCWheTpJ__bAYDSB8Mgqgw9URF0AZQPn8axT0S4SwpS6K2Uwsgk/exec';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -740,11 +740,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const formData = new FormData(form);
 
     try {
-      await fetch(GOOGLE_SCRIPT_URL, {
+      const resposta = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
-        mode: 'no-cors',
         body: formData
       });
+
+      // Só confirma se o script avisar que o lead foi salvo na planilha
+      const resultado = await resposta.json();
+      if (!resultado.ok) throw new Error(resultado.erro);
 
       status.textContent = 'Dados enviados com sucesso!';
       status.className = 'text-green-600 text-sm mt-2';
